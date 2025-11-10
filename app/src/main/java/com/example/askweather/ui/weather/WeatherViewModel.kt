@@ -18,7 +18,7 @@ class WeatherViewModel: ViewModel() {
     val weatherLiveData = locationLiveData.switchMap  { location ->
         Log.d("OVERHERE","location = $location")
         Repository.refreshWeather(location.lng,location.lat)
-        //Log.d("OVERHERE","repo returns $locationLiveData")
+        //Log.d("OVERHERE","repo returns ${location.lng})
     }
     fun refreshWeather(lng: String,lat:String){
         locationLiveData.value = Location(lng,lat)

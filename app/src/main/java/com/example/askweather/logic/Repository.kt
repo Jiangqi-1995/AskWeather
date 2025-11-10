@@ -3,6 +3,7 @@ package com.example.askweather.logic
 import android.content.Context
 import androidx.lifecycle.liveData
 import com.example.askweather.AskWeatherApplication
+import com.example.askweather.logic.dao.PlaceDao
 import com.example.askweather.logic.model.Place
 import com.example.askweather.logic.model.Weather
 import com.example.askweather.logic.network.AskWeatherNetwork
@@ -13,6 +14,9 @@ import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.coroutineContext
 
 object Repository {
+    fun savePlace(place: Place) = PlaceDao.savePlace(place)
+    fun getSavedPlace() = PlaceDao.getSavedPlace()
+    fun isPlaceSaved() = PlaceDao.isPlaceSaved()
     fun searchPlaces(query:String) = fire(Dispatchers.IO) {
 
             val placeResponse = AskWeatherNetwork.searchPlaces(query)
